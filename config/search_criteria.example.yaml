@@ -1,0 +1,58 @@
+# Public, anonymized example. Keep candidate identity and documents out of Git.
+candidate:
+  study_level: Master 1
+  equivalent_level: Bac+4
+  availability: immediate
+
+contracts:
+  alternance:
+    duration_months:
+      min: 12
+      max: 24
+    regions:
+      - France métropolitaine
+    work_study_schedule:
+      company_weeks: 3
+      school_weeks: 1
+  stage:
+    regions:
+      - Gironde
+
+domains:
+  - Data Analyst
+  - Data Analysis
+  - Data Engineer
+  - Data Engineering
+  - Data Scientist
+  - Data Science
+  - Big Data
+  - Business Intelligence
+  - Business Analyst Data
+  - AI Engineer
+  - Intelligence Artificielle
+  - Machine Learning Engineer
+  - MLOps
+  - Gestion de projets Data/IA
+  - Product Owner Data/IA
+  - Data Quality
+  - Data Governance
+  - Automatisation
+  - Automation
+  - IA générative
+
+filters:
+  exclude_master_2_only: true
+  exclude_school_announcements: true
+  publication_date_limit: null
+  application_status:
+    accepted:
+      - ouverte
+    excluded:
+      - fermée
+    keep_separate:
+      - non vérifiable
+
+collection:
+  authorized_sources_only: true
+  respect_site_terms_and_protections: true
+  bypass_captcha_or_access_controls: false

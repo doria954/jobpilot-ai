@@ -1,0 +1,362 @@
+# Registre basé uniquement sur des pages employeur/ATS identifiées. Les identifiants
+# reprennent le chemin du tableau public (aucune découverte par essais de slugs).
+# Sources d'API: voir docs/SOURCES.md. La collecte est en lecture seule.
+companies:
+  - key: artefact
+    company: Artefact
+    provider: greenhouse
+    identifier: Artefact
+    careers_url: https://www.artefact.com/careers/explore-our-jobs
+    public_board_url: https://job-boards.greenhouse.io/Artefact
+    enabled: true
+
+  - key: ubisoft
+    company: Ubisoft
+    provider: smartrecruiters
+    identifier: Ubisoft2
+    careers_url: https://www.ubisoft.com/en-us/company/careers/search
+    public_board_url: https://careers.smartrecruiters.com/ubisoft2
+    enabled: true
+
+  - key: back_market
+    company: Back Market
+    provider: ashby
+    identifier: backmarket
+    public_board_url: https://jobs.ashbyhq.com/backmarket
+    enabled: true
+
+  - key: safran_ai
+    company: Safran.AI
+    provider: lever
+    identifier: safran-ai
+    public_board_url: https://jobs.lever.co/safran-ai
+    enabled: true
+
+  - key: theodo
+    company: Theodo Data & IA
+    provider: lever
+    identifier: theodo
+    careers_url: https://www.theodo.com/carriere
+    public_board_url: https://jobs.lever.co/theodo
+    enabled: true
+
+  - key: ekimetrics
+    company: Ekimetrics
+    provider: lever
+    identifier: ekimetrics
+    careers_url: https://www.ekimetrics.com/careers
+    public_board_url: https://jobs.lever.co/ekimetrics
+    enabled: true
+
+  - key: veepee
+    company: Veepee
+    provider: lever
+    identifier: veepee
+    careers_url: https://careers.veepee.com/
+    public_board_url: https://jobs.lever.co/veepee
+    enabled: true
+
+  # Ajouts dont les chemins ATS proviennent d'annonces publiques visibles sur
+  # le domaine officiel correspondant, puis dont l'API publique a été vérifiée.
+  - key: dataiku
+    company: Dataiku
+    provider: greenhouse
+    identifier: dataiku
+    public_board_url: https://job-boards.greenhouse.io/dataiku
+    enabled: true
+
+  - key: mirakl
+    company: Mirakl
+    provider: greenhouse
+    identifier: mirakl
+    public_board_url: https://job-boards.greenhouse.io/mirakl
+    enabled: true
+
+  - key: wheely
+    company: Wheely
+    provider: greenhouse
+    identifier: wheely
+    public_board_url: https://job-boards.greenhouse.io/wheely
+    enabled: true
+
+  - key: shift_technology
+    company: Shift Technology
+    provider: greenhouse
+    identifier: shifttechnology
+    public_board_url: https://job-boards.greenhouse.io/shifttechnology
+    enabled: true
+
+  - key: palantir
+    company: Palantir
+    provider: lever
+    identifier: palantir
+    public_board_url: https://jobs.lever.co/palantir
+    enabled: true
+
+  - key: bigblue
+    company: Bigblue
+    provider: lever
+    identifier: bigblue
+    public_board_url: https://jobs.lever.co/bigblue
+    enabled: true
+
+  - key: pigment
+    company: Pigment
+    provider: lever
+    identifier: pigment
+    public_board_url: https://jobs.lever.co/pigment
+    enabled: true
+
+  - key: joko
+    company: Joko
+    provider: ashby
+    identifier: joko
+    public_board_url: https://jobs.ashbyhq.com/joko
+    enabled: true
+
+  - key: sonio
+    company: Sonio
+    provider: ashby
+    identifier: Sonio
+    public_board_url: https://jobs.ashbyhq.com/Sonio
+    enabled: true
+
+  - key: pennylane
+    company: Pennylane
+    provider: ashby
+    identifier: pennylane
+    public_board_url: https://jobs.ashbyhq.com/pennylane
+    enabled: true
+
+  - key: prose
+    company: Prose
+    provider: ashby
+    identifier: prose
+    public_board_url: https://jobs.ashbyhq.com/prose
+    enabled: true
+
+  - key: mistral_ai
+    company: Mistral AI
+    provider: ashby
+    identifier: mistral.ai
+    public_board_url: https://jobs.ashbyhq.com/mistral.ai
+    enabled: true
+
+  - key: voodoo
+    company: Voodoo
+    provider: ashby
+    identifier: voodoo
+    public_board_url: https://jobs.ashbyhq.com/voodoo
+    enabled: true
+
+  - key: doctolib
+    company: Doctolib
+    provider: ashby
+    identifier: doctolib
+    public_board_url: https://jobs.ashbyhq.com/doctolib
+    enabled: true
+
+  - key: maki
+    company: Maki
+    provider: ashby
+    identifier: maki
+    public_board_url: https://jobs.ashbyhq.com/maki
+    enabled: true
+
+  - key: harmattan_ai
+    company: Harmattan AI
+    provider: ashby
+    identifier: harmattan-ai
+    public_board_url: https://jobs.ashbyhq.com/harmattan-ai
+    enabled: true
+
+  - key: owkin
+    company: Owkin
+    provider: ashby
+    identifier: owkin
+    public_board_url: https://jobs.ashbyhq.com/owkin
+    enabled: true
+
+  - key: vizzia
+    company: Vizzia
+    provider: ashby
+    identifier: vizzia
+    public_board_url: https://jobs.ashbyhq.com/vizzia
+    enabled: true
+
+  - key: nielseniq
+    company: NielsenIQ
+    provider: smartrecruiters
+    identifier: NielsenIQ
+    public_board_url: https://careers.smartrecruiters.com/NielsenIQ
+    enabled: true
+
+  - key: iliad_free
+    company: Iliad / Free
+    provider: smartrecruiters
+    identifier: Iliad-Free
+    public_board_url: https://careers.smartrecruiters.com/Iliad-Free
+    enabled: true
+
+  - key: alten
+    company: ALTEN
+    provider: smartrecruiters
+    identifier: ALTEN
+    public_board_url: https://careers.smartrecruiters.com/ALTEN
+    enabled: true
+
+  - key: labelium
+    company: Labelium
+    provider: smartrecruiters
+    identifier: Labelium
+    public_board_url: https://careers.smartrecruiters.com/Labelium
+    enabled: true
+
+  - key: eos_france
+    company: EOS France
+    provider: smartrecruiters
+    identifier: EOSFrance
+    public_board_url: https://careers.smartrecruiters.com/EOSFrance
+    enabled: true
+
+  - key: ledger
+    company: Ledger
+    provider: ashby
+    identifier: ledger
+    public_board_url: https://jobs.ashbyhq.com/ledger
+    enabled: true
+
+  - key: raidium
+    company: Raidium
+    provider: lever
+    identifier: raidium
+    public_board_url: https://jobs.lever.co/raidium
+    enabled: true
+
+  # Extension vérifiée le 29 novembre 2026 : chaque identifiant ci-dessous
+  # répond à l'API publique officielle du fournisseur, avec un tableau public.
+  - key: sia
+    company: Sia
+    provider: smartrecruiters
+    identifier: sia
+    public_board_url: https://careers.smartrecruiters.com/sia
+    enabled: true
+
+  - key: lesaffre
+    company: Lesaffre
+    provider: smartrecruiters
+    identifier: Lesaffre
+    public_board_url: https://careers.smartrecruiters.com/Lesaffre
+    enabled: true
+
+  - key: wpp_media
+    company: WPP Media
+    provider: greenhouse
+    identifier: wppmedia
+    public_board_url: https://job-boards.greenhouse.io/wppmedia
+    enabled: true
+
+  - key: qube_research_technologies
+    company: Qube Research & Technologies
+    provider: greenhouse
+    identifier: quberesearchandtechnologies
+    public_board_url: https://job-boards.greenhouse.io/quberesearchandtechnologies
+    enabled: true
+
+  - key: sfeir
+    company: SFEIR
+    provider: lever
+    identifier: sfeir
+    public_board_url: https://jobs.lever.co/sfeir
+    enabled: true
+
+  - key: winamax
+    company: Winamax
+    provider: lever
+    identifier: winamax
+    public_board_url: https://jobs.lever.co/winamax
+    enabled: true
+
+  - key: decathlon_digital
+    company: Decathlon Digital
+    provider: greenhouse
+    identifier: decathlontechnology
+    public_board_url: https://job-boards.greenhouse.io/decathlontechnology
+    enabled: true
+
+  - key: kpler
+    company: Kpler
+    provider: lever
+    identifier: kpler
+    public_board_url: https://jobs.lever.co/kpler
+    enabled: true
+
+  - key: vestiaire_collective
+    company: Vestiaire Collective
+    provider: lever
+    identifier: vestiairecollective
+    public_board_url: https://jobs.lever.co/vestiairecollective
+    enabled: true
+
+  - key: nexton
+    company: NEXTON
+    provider: smartrecruiters
+    identifier: nexton
+    public_board_url: https://careers.smartrecruiters.com/nexton
+    enabled: true
+
+  - key: coface
+    company: Coface
+    provider: smartrecruiters
+    identifier: Coface
+    public_board_url: https://careers.smartrecruiters.com/Coface
+    enabled: true
+
+  - key: capco
+    company: Capco
+    provider: greenhouse
+    identifier: capco
+    public_board_url: https://job-boards.greenhouse.io/capco
+    enabled: true
+
+  - key: wavestone
+    company: Wavestone
+    provider: smartrecruiters
+    identifier: Wavestone1
+    public_board_url: https://careers.smartrecruiters.com/Wavestone1
+    enabled: true
+
+  - key: socotec
+    company: SOCOTEC
+    provider: smartrecruiters
+    identifier: Socotec
+    public_board_url: https://careers.smartrecruiters.com/Socotec
+    enabled: true
+
+  - key: rexel
+    company: Rexel
+    provider: smartrecruiters
+    identifier: REXEL1
+    public_board_url: https://careers.smartrecruiters.com/REXEL1
+    enabled: true
+
+  - key: numberly
+    company: Numberly
+    provider: smartrecruiters
+    identifier: Numberly
+    public_board_url: https://careers.smartrecruiters.com/Numberly
+    enabled: true
+
+  - key: talan
+    company: Talan
+    provider: smartrecruiters
+    identifier: Talan
+    public_board_url: https://careers.smartrecruiters.com/Talan
+    enabled: true
+
+  - key: brevo
+    company: Brevo
+    provider: lever
+    identifier: brevo
+    public_board_url: https://jobs.lever.co/brevo
+    enabled: true

@@ -1,0 +1,62 @@
+# Secrets et paramètres locaux
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+.secrets/
+
+# Environnements Python et fichiers temporaires
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Données collectées, profil et documents de candidature
+data/bronze/*
+data/silver/*
+data/gold/*
+data/exports/*
+data/cache/*
+data/applications/*
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+!data/applications/.gitkeep
+documents/cv/*
+documents/lettres/*
+documents/candidatures/*
+documents/profile/*
+!documents/cv/.gitkeep
+!documents/lettres/.gitkeep
+!documents/candidatures/.gitkeep
+!documents/profile/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.parquet
+
+# Journaux, sorties et configuration locale d'éditeur
+logs/*
+!logs/.gitkeep
+.vscode/
+.idea/
+
+# Données locales d'automatisation et bases de données
+data/automation/
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.bak
+*.log
+
+# Clés privées et certificats
+*.pem
+*.key

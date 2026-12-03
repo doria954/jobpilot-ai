@@ -1,0 +1,70 @@
+# Registre extensible. Les sources marquées alerts sont à consulter via leurs
+# messages officiels reçus par Gmail, jamais par scraping de leurs sites.
+sources:
+  la_bonne_alternance:
+    enabled: true
+    connector: LaBonneAlternanceCollector
+    kind: official_api
+    requires_credentials: true
+    credential_env: LBA_API_KEY
+    non_commercial_use_only: true
+    departments: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "2A", "2B", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95"]
+    delay_seconds: 1.0
+    max_results_per_source_per_query: 150
+
+  france_travail:
+    enabled: false
+    kind: official_api
+    requires_credentials: true
+    credential_env: FRANCE_TRAVAIL_API_KEY
+    access_status: access_request_required_api_currently_unlisted
+
+  gmail_alerts:
+    enabled: true
+    connector: GmailAlertCollector
+    kind: official_email_alerts
+    requires_credentials: true
+    credential_env: GMAIL_CLIENT_SECRET_FILE
+    oauth_scope: https://www.googleapis.com/auth/gmail.readonly
+
+  linkedin_alerts:
+    enabled: true
+    kind: official_email_alerts
+    gmail_query_hint: from:(linkedin.com)
+    automated_site_access: prohibited_without_written_permission
+
+  indeed_alerts:
+    enabled: true
+    kind: official_email_alerts
+    gmail_query_hint: from:(indeed.com)
+    automated_site_access: prohibited_without_express_written_permission
+
+  hellowork_alerts:
+    enabled: true
+    kind: official_email_alerts
+    gmail_query_hint: from:(hellowork.com)
+    automated_site_access: prohibited_without_written_license
+
+  welcome_to_the_jungle_alerts:
+    enabled: true
+    kind: official_email_alerts
+    gmail_query_hint: from:(welcometothejungle.com)
+    automated_site_access: prohibited
+
+  jobteaser_alerts:
+    enabled: true
+    kind: official_email_alerts
+    gmail_query_hint: from:(jobteaser.com)
+
+  french_tech_bordeaux_alerts:
+    enabled: true
+    kind: official_email_alerts
+    gmail_query_hint: from:(frenchtechbordeaux.com)
+    alert_setup_url: https://www.frenchtechbordeaux.com/alerte-offre-d-emploi/creer
+
+  company_career_sites:
+    enabled: true
+    kind: documented_public_job_board_apis
+    registry: config/career_sites.yaml
+    providers_without_private_credentials: [greenhouse, smartrecruiters, lever, ashby]
+    other_providers_require_employer_credentials_or_explicit_access: [workday, teamtailor, cegid_talentsoft, icims, taleo]
