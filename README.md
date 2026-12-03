@@ -1,115 +1,74 @@
 # JobPilot AI
 
-JobPilot AI is a local-first job-search and application-workflow assistant for data and AI roles. It collects opportunities from configured, authorized sources, normalizes and deduplicates them, checks availability and eligibility, compares them with a candidate profile, prepares application materials, and tracks outcomes in SQLite.
+JobPilot is a local-first assistant for finding and managing data and AI job applications. It collects from configured, authorized sources, checks offer availability and eligibility, matches evidence against a profile, prepares application materials, and tracks progress locally.
 
-Search criteria are configurable. The repository should contain only the anonymized search-criteria example; candidate identity, contact details, source CVs, and generated documents remain local.
+## Recruiter overview
 
-## What the project does
+### The challenge
+A job search involves fragmented listings, duplicate offers, incomplete requirements, tailored documents, and follow-up. JobPilot brings those steps into one traceable workflow while keeping candidate data local.
 
-- Collects listings from public career-board APIs, La bonne alternance, and read-only Gmail job-alert imports.
-- Keeps raw source records in Bronze and normalized, deduplicated listings in Silver (Parquet).
-- Separates offer availability from candidate eligibility and retains evidence and uncertainty.
-- Applies deterministic criteria before local/AI-assisted matching; a missing field is not treated as proof of incompatibility.
-- Prepares tailored CVs, cover letters, and application answers from verified profile evidence.
-- Tracks applications, documents, checkpoints, and recruiter events in SQLite.
-- Provides an authenticated mobile dashboard, Telegram notifications, and scheduled runs for Windows/WSL.
-- Supports an opt-in AUTO_APPLY mode with daily limits and strict site, freshness, duplicate, completeness, and human-intervention gates. No site is automated unless its authorization is explicitly recorded.
+### My contribution
+I built the collection and normalization pipeline, compatibility and matching flow, SQLite application ledger, private mobile dashboard, Telegram notification outbox, and Windows/WSL scheduler integration.
 
-Scheduled runs do not approve applications. The normal workflow requires candidate approval before submission. CAPTCHA, authentication, unknown questions, uncertain submission results, and other blockers stop the affected application; they are not bypassed.
+### Skills
+Python · APIs and email ingestion · data quality · Bronze/Silver pipelines · SQLite · matching · FastAPI · mobile dashboard · Telegram · Windows Task Scheduler · privacy-by-design
 
-## Architecture
+### Measured outcomes
+Execution and stage counters are stored in SQLite, but depend on changing sources and candidate settings. No fixed benchmark score or public application history is claimed. Candidate documents, search results, and personal records are kept out of this public repository.
 
-```text
-Authorized sources
-       ↓
-Collectors → Bronze (source records)
-       ↓
-Silver (normalized and deduplicated Parquet)
-       ↓
-Availability checks → eligibility rules → profile matching
-       ↓
-Application documents and checkpoints → SQLite ledger
-       ↓
-Private mobile dashboard · Telegram outbox · daily scheduler
+### Dashboard preview
+The dashboard uses private candidate data, and no sanitized screenshot is available in this repository.
+
+## Technical overview
+
+### Architecture
+```mermaid
+flowchart LR
+  A[Authorized APIs and Gmail alerts] --> B[Collectors]
+  B --> C[Bronze source records]
+  C --> D[Silver normalize and deduplicate]
+  D --> E[Availability and eligibility checks]
+  E --> F[Profile-backed matching]
+  F --> G[Document preparation]
+  G --> H[(SQLite application ledger)]
+  H --> I[Authenticated mobile dashboard]
+  H --> J[Telegram outbox]
+  K[Windows Task Scheduler / WSL] --> L[Sequential checkpointed pipeline]
+  L --> A
+  L --> H
 ```
 
-| Area | Implementation |
-| --- | --- |
-| Collection | Python, Requests, BeautifulSoup, Gmail read-only OAuth |
-| Data layers | JSON Bronze, DuckDB/Parquet Silver |
-| Eligibility and matching | Python rules, profile-backed local/AI matching |
-| Application tracking | SQLite, persistent checkpoints and idempotent state transitions |
-| Dashboard | FastAPI, authenticated server-rendered mobile pages |
-| Scheduling and notifications | Windows Task Scheduler/WSL scripts, Telegram outbox |
+### Technologies and repository structure
+- Python, Requests, BeautifulSoup, and Gmail read-only OAuth.
+- Bronze JSON and Silver DuckDB/Parquet processing.
+- Evidence-based deterministic criteria with local or optional AI-assisted matching.
+- SQLite tracking with idempotent transitions and checkpoints.
+- FastAPI mobile dashboard, Telegram notifications, and Windows Task Scheduler/WSL.
+- `src/collectors/`: authorized source connectors and Bronze persistence.
+- `src/silver/`: normalization, deduplication, and compatibility attributes.
+- `src/agents/`: verification, matching, document preparation, application history, and tracking.
+- `src/mobile/`: authenticated dashboard and notification worker.
+- `src/automation.py`: sequential scheduled pipeline and run history.
+- `config/`: anonymized criteria example, sources, career boards, and site authorization.
+- `scripts/`: dashboard startup and Windows task installation.
 
-## Repository map
-
-- `src/collectors/` — authorized source connectors and Bronze persistence.
-- `src/silver/` — normalization, deduplication, and compatibility attributes.
-- `src/agents/` — verification, matching, CV generation, orchestration, application history, and application tracking.
-- `src/mobile/` — private mobile dashboard and notification worker.
-- `src/automation.py` — sequential scheduled pipeline, run history, and restart checkpoints.
-- `config/` — anonymized search-criteria example, sources, career boards, and site-authorization registry.
-- `scripts/` — dashboard startup and Windows scheduled-task setup.
-- `config/sources.yaml` and `config/application_sites.yaml` — source and application-site policy examples.
-
-## Requirements and local setup
-
-The project targets Debian 13/WSL2, Python 3.13, and Windows Task Scheduler. Use a private local profile and never commit candidate documents or secrets.
-
+### Setup, tests, and operation
+Targets Python 3.13, Debian/WSL2, and Windows Task Scheduler.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 cp .env.example .env
+pytest -q
 ```
-
-Set only the credentials needed for the sources you choose in the local `.env`. Gmail uses OAuth with the `gmail.readonly` scope. Profile files, CVs, generated materials, databases, tokens, and collected records are intentionally excluded from Git.
-
-## Run the pipeline
-
-Collect a small bounded sample from configured sources:
-
-```bash
-python -m src.collectors --source all --limit 1
-```
-
-Build Silver from existing Bronze records and run the verifier:
-
-```bash
-python -m src.silver --input data/bronze --output data/silver
-python -m src.agents.verifier
-```
-
-Inspect scheduler commands before running them:
-
+Configure only credentials required for authorized sources in the local `.env`. Keep the profile, CVs, generated materials, SQLite databases, and collected records local.
 ```bash
 python -m src.automation --help
 python -m src.automation status
-```
-
-Run the authenticated dashboard locally:
-
-```bash
 python -m src.mobile.dashboard
 ```
 
-It binds to loopback by default. Keep remote access behind the existing private network and authentication configuration; do not expose the dashboard publicly.
+Scheduled runs do not approve or submit applications. Submission requires an individual human approval and explicit authorization for the relevant site. CAPTCHA, authentication, and unknown required questions are not bypassed.
 
-## Measured results
-
-No single benchmark score is claimed for JobPilot. Collection counts depend on the date, configured sources, API limits, source permissions, and current search criteria. Each run stores its stage results and errors in SQLite so selected offers, persisted applications, and existing documents can be counted separately.
-
-## Privacy and publication boundaries
-
-This repository contains application code and anonymized configuration examples only. Do not commit `.env`, OAuth credentials, Telegram tokens, candidate profile data, CVs, generated letters, SQLite databases, job-history records, raw emails, or local data exports. Public visibility must be preceded by an audit of both the working tree and every Git commit reachable from published refs.
-
-No project license is declared. Publishing this repository does not grant permission to use third-party source data, platform APIs, or candidate documents.
-
-## Current limitations
-
-- Collection breadth and availability checks depend on public APIs and the user’s configured sources; they do not prove that every job listing has been found.
-- Gmail OAuth consent and source credentials must be configured locally.
-- Matching is evidence-based assistance, not a hiring decision or guarantee of eligibility.
-- Automated form filling and submission remain disabled unless the relevant domain is explicitly authorized and every submission gate passes.
-- Generated documents are local artifacts and are not included in this repository.
+### Limitations and privacy
+Coverage depends on configured sources, source access, and rate limits. Matching is decision support, not a hiring decision or guarantee. No universal performance number is meaningful across changing listings and criteria. No application submissions, recruiter history, CVs, profile files, generated letters, OAuth credentials, Telegram tokens, SQLite databases, or raw email are included. Project code has no declared license.
